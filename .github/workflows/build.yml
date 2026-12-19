@@ -17,7 +17,7 @@ jobs:
           export CXXFLAGS="-include cstdlib"
           cd "$PROJ"
           bash build.sh "$GITHUB_WORKSPACE/$PL"
-          echo "OUT=$GITHUB_WORKSPACE/$PROJ/dist/HudPlus" >> $GITHUB_ENV
+          echo "OUT=$(realpath dist/HudPlus)" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
           name: HudPlus
