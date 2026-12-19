@@ -1,0 +1,7 @@
+{
+  "type": "preload-native",
+  "name": "HUD Plus",
+  "author": "you",
+  "version": "0.1.0",
+  "entry": "libhudplus.so"
+}
