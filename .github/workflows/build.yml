@@ -7,16 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack
-        run: unzip -q HudPlus-source.zip
       - name: Build
         run: |
           sudo apt-get install -y ninja-build > /dev/null
-          cd HudPlus
+          PROJ=$(dirname "$(find . -name build.sh -not -path './.git/*' | head -1)")
+          PL=$(dirname "$(grep -rl 'project(preloader' --include=CMakeLists.txt . | head -1)")
+          echo "project: $PROJ  preloader: $PL"
           export ANDROID_NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
-          ./build.sh "$PWD/preloader-android-0.2.3"
+          cd "$PROJ"
+          bash build.sh "$GITHUB_WORKSPACE/$PL"
+          echo "OUT=$GITHUB_WORKSPACE/$PROJ/dist/HudPlus" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
           name: HudPlus
-          path: HudPlus/dist/HudPlus
-          
+          path: ${{ env.OUT }}
