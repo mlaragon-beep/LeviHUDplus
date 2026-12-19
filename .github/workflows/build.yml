@@ -1,0 +1,22 @@
+name: Build HudPlus
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: unzip -q HudPlus-source.zip
+      - name: Build
+        run: |
+          sudo apt-get install -y ninja-build > /dev/null
+          cd HudPlus
+          export ANDROID_NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          ./build.sh "$PWD/preloader-android-0.2.3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HudPlus
+          path: HudPlus/dist/HudPlus
+          
